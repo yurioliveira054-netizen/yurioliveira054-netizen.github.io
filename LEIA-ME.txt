@@ -1,40 +1,10 @@
-CALCULAÊ — CONTEÚDO E NAVEGAÇÃO (PACOTE 3)
+CALCULAÊ — SITEMAP EM TEXTO
 
-Este pacote amplia o site com oito guias originais, uma página Sobre, uma página de índice dos guias na página inicial, sitemap e robots.txt.
+1. Envie o arquivo sitemap.txt diretamente para a raiz do repositório GitHub Pages.
+2. Confirme que ele abre em:
+   https://yurioliveira054-netizen.github.io/sitemap.txt
+3. No Google Search Console, abra Sitemaps e envie apenas:
+   sitemap.txt
+4. Não apague o sitemap.xml existente nem o arquivo HTML de verificação do Search Console.
 
-ARQUIVOS A ENVIAR À RAIZ DO REPOSITÓRIO GITHUB PAGES
-- index.html (substitui o atual; mantém a metatag do AdSense)
-- sw.js (substitui o atual; atualiza o cache offline)
-- guias.css (novo arquivo compartilhado pelos guias)
-- sobre.html (nova página)
-- guia-desconto.html
-- guia-porcentagem.html
-- guia-parcelamento.html
-- guia-dividir-conta.html
-- guia-gasolina-etanol.html
-- guia-meta-economia.html
-- guia-salario-por-dia.html
-- guia-conversor-medidas.html
-- sitemap.xml
-- robots.txt
-
-MANTENHA os arquivos existentes privacy.html, termos.html e manifest.webmanifest. Eles não precisam ser substituídos por este pacote.
-
-COMO PUBLICAR
-1. Extraia este ZIP.
-2. Abra o repositório do GitHub Pages.
-3. Use Add file > Upload files.
-4. Selecione todos os arquivos desta pasta (inclusive index.html, sw.js, robots.txt e sitemap.xml).
-5. Faça o commit na raiz do repositório. Não envie o ZIP e não crie uma pasta dentro do repositório.
-6. Aguarde a publicação do GitHub Pages e teste os novos links.
-
-DEPOIS DE PUBLICAR
-- Teste a página inicial e os oito guias.
-- Abra https://yurioliveira054-netizen.github.io/sitemap.xml e confira se o XML aparece.
-- No Google Search Console, envie sitemap.xml no relatório de Sitemaps. O envio é apenas uma indicação para rastreamento e não garante indexação.
-- Não altere nem remova a metatag do AdSense no index.html.
-
-OBSERVAÇÕES
-- O pacote não ativa anúncios e não garante aprovação do AdSense ou posicionamento no Google.
-- O conteúdo foi escrito para explicar as fórmulas realmente usadas pelas calculadoras atuais. O parcelamento aplica uma taxa total simples; a comparação de combustível usa a referência dos 70%; a ferramenta de salário por dia é uma média matemática simples; o conversor cobre somente mm, cm, m e km.
-- Confirme que o endereço de contato calculae.contato@gmail.com está correto e recebe mensagens antes de manter esse endereço publicado.
+O formato de sitemap em texto é aceito pelo Google. Ele deve conter somente URLs absolutas, uma por linha.
