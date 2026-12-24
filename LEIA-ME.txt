@@ -1,10 +1,13 @@
-CALCULAÊ — SITEMAP EM TEXTO
+CALCULAE - SITEMAP ALTERNATIVO
 
-1. Envie o arquivo sitemap.txt diretamente para a raiz do repositório GitHub Pages.
-2. Confirme que ele abre em:
-   https://yurioliveira054-netizen.github.io/sitemap.txt
-3. No Google Search Console, abra Sitemaps e envie apenas:
-   sitemap.txt
-4. Não apague o sitemap.xml existente nem o arquivo HTML de verificação do Search Console.
+1. Envie mapa-calculae.xml e robots.txt para a raiz do repositorio GitHub Pages.
+2. Substitua o robots.txt existente pelo novo arquivo.
+3. Aguarde a publicacao e teste no navegador:
+   https://yurioliveira054-netizen.github.io/mapa-calculae.xml
+4. No Google Search Console, envie somente:
+   mapa-calculae.xml
 
-O formato de sitemap em texto é aceito pelo Google. Ele deve conter somente URLs absolutas, uma por linha.
+Nao apague index.html, o arquivo google*.html de verificacao, privacy.html, termos.html ou os guias.
+Nao e necessario excluir os antigos sitemap.xml e sitemap.txt agora. Nao envie novamente esses dois enquanto testa o nome alternativo.
+
+Este nome alternativo e uma tentativa de contornar relatos recentes de falha do Search Console com sitemap.xml em GitHub Pages. Nao garante sucesso; depois do envio, confira os detalhes do sitemap no Search Console.
