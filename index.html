@@ -36,6 +36,16 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 12px}
 footer a{color:var(--blue);text-decoration:none;font-weight:650}footer a:hover{text-decoration:underline}
 @media(min-width:650px){.guide{padding:25px}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:650px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:25px}.tool{min-height:90px}}
+
+/* Guias editoriais */
+.guides-hub{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 6px 24px #18365c0a}
+.guides-hub h2{margin:0 0 8px}.guides-hub>p{color:var(--muted);font-size:14px;line-height:1.6;margin:0 0 14px}
+.guides-list{display:grid;grid-template-columns:1fr;gap:10px}
+.guide-link{display:block;border:1px solid var(--line);border-radius:13px;padding:14px;color:var(--navy);text-decoration:none;background:#fff}
+.guide-link:hover{border-color:var(--blue);background:#f7faff}
+.guide-link strong{display:block;margin-bottom:4px}.guide-link span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+@media(min-width:650px){.guides-hub{padding:25px}.guides-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -72,7 +82,23 @@ footer a{color:var(--blue);text-decoration:none;font-weight:650}footer a:hover{t
   <article class="guide-item"><h3>📏 Conversor</h3><p>Converte valores entre milímetros, centímetros, metros e quilômetros usando as relações padrão entre essas unidades.</p></article>
 </div>
 </section>
-<footer>Calculaê • Ferramentas gratuitas para facilitar seu dia.<br>Os resultados são estimativas e não substituem orientação profissional.<br><a href="privacy.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></footer>
+
+<section class="guides-hub" aria-labelledby="guides-title">
+<h2 id="guides-title">Guias práticos do Calculaê</h2>
+<p>Aprenda a fazer contas do dia a dia, entenda as fórmulas usadas e veja exemplos antes de abrir cada ferramenta.</p>
+<div class="guides-list">
+<a class="guide-link" href="guia-desconto.html"><strong>🏷️ Como calcular desconto</strong><span>Veja quanto você economiza e como encontrar o preço final.</span></a>
+<a class="guide-link" href="guia-porcentagem.html"><strong>％ Como calcular porcentagem</strong><span>Entenda a fórmula com exemplos de preço, gorjeta e reajuste.</span></a>
+<a class="guide-link" href="guia-parcelamento.html"><strong>💳 Como calcular parcelamento</strong><span>Compare total, juros informados e valor de cada parcela.</span></a>
+<a class="guide-link" href="guia-dividir-conta.html"><strong>🍕 Como dividir uma conta</strong><span>Faça a divisão igualitária e inclua uma gorjeta percentual.</span></a>
+<a class="guide-link" href="guia-gasolina-etanol.html"><strong>⛽ Gasolina ou etanol?</strong><span>Use a relação entre preços e conheça os limites da regra dos 70%.</span></a>
+<a class="guide-link" href="guia-meta-economia.html"><strong>🐷 Como planejar uma meta de economia</strong><span>Descubra quanto falta guardar por mês para atingir uma meta.</span></a>
+<a class="guide-link" href="guia-salario-por-dia.html"><strong>💼 Como calcular salário por dia</strong><span>Entenda a média diária simples e o que ela não representa.</span></a>
+<a class="guide-link" href="guia-conversor-medidas.html"><strong>📏 Conversão de medidas</strong><span>Aprenda a converter milímetros, centímetros, metros e quilômetros.</span></a>
+</div>
+</section>
+
+<footer>Calculaê • Ferramentas gratuitas para facilitar seu dia.<br>Os resultados são estimativas e não substituem orientação profissional.<br><a href="sobre.html">Sobre</a> · <a href="privacy.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></footer>
 </main>
 <script>
 const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -89,9 +115,10 @@ convert:{title:'Conversor de medidas',hint:'Converta quilômetros, metros e cent
 };
 let current='discount';
 function render(key){current=key;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===key));let c=configs[key];document.getElementById('title').textContent=c.title;document.getElementById('hint').textContent=c.hint;document.getElementById('result').style.display='none';document.getElementById('fields').innerHTML=c.fields.map(([id,label,type,val])=>`<label for="${id}">${label}</label>${type==='select'?`<select id="${id}">${(id==='from'?['mm','cm','m','km']:['mm','cm','m','km']).map(x=>`<option ${x===val?'selected':''}>${x}</option>`).join('')}</select>`:`<input id="${id}" type="number" min="0" step="any" value="${val}" inputmode="decimal">`}`).join('')}
-document.getElementById('tools').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(b)render(b.dataset.tool)});
+document.getElementById('tools').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(b){render(b.dataset.tool);history.replaceState(null,'','#'+b.dataset.tool)}});
+window.addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(configs[key])render(key)});
 document.getElementById('calculate').addEventListener('click',()=>{try{let [v,d]=configs[current].run();document.getElementById('value').textContent=v;document.getElementById('detail').textContent=d;document.getElementById('result').style.display='block';}catch(e){document.getElementById('value').textContent='Confira os valores';document.getElementById('detail').textContent='Preencha os campos corretamente.';document.getElementById('result').style.display='block'}});
-render('discount');
+const initialTool=location.hash.slice(1);render(configs[initialTool]?initialTool:'discount');
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
