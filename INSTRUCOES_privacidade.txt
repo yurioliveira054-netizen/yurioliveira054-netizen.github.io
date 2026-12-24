@@ -1,0 +1,8 @@
+CORREÇÃO FINAL DA POLÍTICA DE PRIVACIDADE DO CALCULAÊ
+
+1. Abra o repositório yurioliveira054-netizen.github.io no GitHub.
+2. Clique em Add file > Upload files.
+3. Envie somente o arquivo privacy.html deste pacote, substituindo o existente.
+4. Clique em Commit changes.
+
+Esta correção altera apenas o endereço antigo que ainda aparecia no texto da política. Não apague os outros arquivos.
