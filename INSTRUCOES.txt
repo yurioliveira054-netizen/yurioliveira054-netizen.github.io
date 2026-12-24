@@ -1,0 +1,10 @@
+AJUSTE DO ENDEREÇO OFICIAL DO CALCULAÊ
+
+Substitua estes 3 arquivos na raiz do repositório yurioliveira054-netizen.github.io:
+- index.html
+- privacy.html
+- sw.js
+
+No GitHub: Add file > Upload files. Envie os três arquivos e confirme em Commit changes.
+
+O ajuste troca o endereço antigo /calculae/ pelo endereço principal e atualiza a versão do cache. Não altere os demais arquivos.
