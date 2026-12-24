@@ -1,0 +1,30 @@
+CALCULAÊ — VERSÃO 2 (PREPARAÇÃO PARA MONETIZAÇÃO)
+
+Arquivos para colocar na raiz do repositório GitHub:
+- index.html: aplicativo com as 8 ferramentas, explicações e links legais.
+- manifest.webmanifest: dados para instalação como PWA.
+- sw.js: cache atualizado dos arquivos e páginas legais.
+- privacy.html: Política de Privacidade.
+- termos.html: Termos de Uso.
+- LEIA-ME.txt: estas instruções.
+
+ANTES DE PUBLICAR:
+1. O e-mail de contato foi preenchido como calculae.contato@gmail.com.
+2. Antes de publicar, confirme que esse é exatamente o endereço criado e que você consegue receber mensagens nele.
+3. Se o endereço for diferente, substitua-o em privacy.html e termos.html antes do envio.
+
+COMO ATUALIZAR O GITHUB:
+1. Extraia o arquivo ZIP.
+2. Abra o repositório calculae e clique em Add file > Upload files.
+3. Envie os 6 arquivos desta pasta para a raiz do repositório.
+4. Confirme o commit. Os arquivos index.html e sw.js existentes serão atualizados; privacy.html e termos.html serão adicionados.
+5. Aguarde o GitHub Pages atualizar e abra o site. Se o navegador mostrar a versão antiga, atualize a página ou limpe o cache do site.
+
+MONETIZAÇÃO:
+- Ainda NÃO há anúncios ativos nem código do AdSense incluído.
+- Não crie nem invente um ads.txt sem o identificador de editor fornecido pelo AdSense.
+- Para exibir anúncios, será necessário criar/configurar uma conta, inserir o código fornecido pelo Google e aguardar a aprovação do site.
+- A versão Premium e pagamentos ainda não estão implementados. Precisam de um provedor de pagamento e regras claras antes de serem ativados.
+
+IMPORTANTE:
+As páginas legais são um modelo inicial. Confirme o e-mail de contato e revise os textos para refletirem os serviços efetivamente usados. Atualize a Política de Privacidade antes de integrar publicidade, métricas, cadastro ou pagamentos.

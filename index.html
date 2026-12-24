@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1457d9">
+<meta name="description" content="Use calculadoras gratuitas de desconto, parcelamento, porcentagem, divisão de conta, combustível, economia, salário por dia e conversão de medidas.">
+<link rel="canonical" href="https://yurioliveira054-netizen.github.io/calculae/">
+<meta property="og:title" content="Calculaê — calculadoras gratuitas para o dia a dia">
+<meta property="og:description" content="Resolva contas do dia a dia com oito ferramentas gratuitas e simples de usar.">
+<meta property="og:type" content="website">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Calculaê — suas contas em segundos</title>
+<style>
+:root{--blue:#1457d9;--navy:#10254c;--bg:#f3f6fb;--card:#fff;--muted:#68758b;--line:#e4eaf3;--green:#13865b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--navy)}
+header{background:linear-gradient(135deg,#1457d9,#397cf0);color:#fff;padding:24px 18px 28px;border-radius:0 0 26px 26px}
+.top{max-width:900px;margin:auto}.brand{font-size:27px;font-weight:850;letter-spacing:-.8px}.tag{opacity:.9;font-size:14px;margin-top:3px}.welcome{margin-top:24px;font-size:21px;font-weight:750}
+main{max-width:900px;margin: -12px auto 40px;padding:0 14px}.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:15px}
+.tool{border:1px solid var(--line);background:var(--card);border-radius:15px;padding:13px 10px;text-align:left;color:var(--navy);font-weight:700;cursor:pointer;min-height:76px;box-shadow:0 3px 12px #18365c0a}
+.tool span{display:block;font-size:22px;margin-bottom:5px}.tool.active{border:2px solid var(--blue);background:#eef4ff;padding:12px 9px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 6px 24px #18365c0a}
+h2{margin:0 0 5px;font-size:20px}.hint{margin:0 0 18px;color:var(--muted);font-size:13px}
+label{display:block;font-size:13px;font-weight:700;margin:13px 0 6px;color:#34435d}
+input,select{width:100%;padding:13px 12px;border:1px solid #d6deeb;border-radius:11px;font:inherit;font-size:16px;background:#fff;color:var(--navy);outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1457d91c}
+button.primary{margin-top:17px;width:100%;padding:14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:800;font-size:16px;cursor:pointer}
+.result{display:none;margin-top:16px;padding:15px;border-radius:13px;background:#eaf7f1;border:1px solid #ccebdc}
+.result small{display:block;color:#47745f;font-weight:700}.result strong{display:block;font-size:25px;color:#087447;margin-top:3px}
+.secondary{color:var(--muted);font-size:12px;margin-top:5px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px 12px}
+.ad{margin:14px 0;border:1px dashed #b8c5d8;border-radius:13px;padding:13px;text-align:center;color:#8290a5;font-size:12px;background:#f9fbfe}
+.guide{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:19px;padding:19px;box-shadow:0 6px 24px #18365c0a}
+.guide h2{margin-bottom:8px}.guide-intro{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 14px}.guide-grid{display:grid;grid-template-columns:1fr;gap:12px}.guide-item{border:1px solid var(--line);border-radius:13px;padding:13px}.guide-item h3{font-size:15px;margin:0 0 5px}.guide-item p{font-size:13px;line-height:1.55;color:#56647a;margin:0}
+footer a{color:var(--blue);text-decoration:none;font-weight:650}footer a:hover{text-decoration:underline}
+@media(min-width:650px){.guide{padding:25px}.guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:650px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}.panel{padding:25px}.tool{min-height:90px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">🧮 Calculaê</div><div class="tag">Suas contas resolvidas em segundos.</div><div class="welcome">Qual conta você quer resolver hoje?</div></div></header>
+<main>
+<div class="tools" id="tools">
+<button class="tool active" data-tool="discount"><span>🏷️</span>Desconto</button>
+<button class="tool" data-tool="installment"><span>💳</span>Parcelamento</button>
+<button class="tool" data-tool="percent"><span>％</span>Porcentagem</button>
+<button class="tool" data-tool="split"><span>🍕</span>Dividir conta</button>
+<button class="tool" data-tool="fuel"><span>⛽</span>Combustível</button>
+<button class="tool" data-tool="savings"><span>🐷</span>Meta de economia</button>
+<button class="tool" data-tool="salary"><span>💼</span>Salário por dia</button>
+<button class="tool" data-tool="convert"><span>📏</span>Conversor</button>
+</div>
+<div class="ad" aria-label="Espaço reservado para publicidade">Publicidade · espaço reservado. Os anúncios ainda não estão ativos.</div>
+<section class="panel">
+<h2 id="title">Calculadora de desconto</h2><p class="hint" id="hint">Descubra quanto você economiza e quanto vai pagar.</p>
+<div id="fields"></div>
+<button class="primary" id="calculate">Calcular agora</button>
+<div class="result" id="result" aria-live="polite"><small>Resultado</small><strong id="value"></strong><div class="secondary" id="detail"></div></div>
+</section>
+<section class="guide" aria-labelledby="guide-title">
+<h2 id="guide-title">Como funcionam as calculadoras?</h2>
+<p class="guide-intro">O Calculaê reúne ferramentas gratuitas para ajudar em contas comuns. Confira o que cada resultado considera antes de usar os números para tomar uma decisão.</p>
+<div class="guide-grid">
+  <article class="guide-item"><h3>🏷️ Desconto</h3><p>Subtrai do preço original o percentual informado e mostra quanto você economiza e quanto pagará. Exemplo: 10% de desconto em R$ 100 resulta em R$ 90.</p></article>
+  <article class="guide-item"><h3>💳 Parcelamento</h3><p>Distribui o valor total entre as parcelas. O campo de juros aplica uma taxa simples sobre o preço informado; confira sempre as condições reais oferecidas pela loja ou pelo cartão.</p></article>
+  <article class="guide-item"><h3>％ Porcentagem</h3><p>Calcula quanto representa uma porcentagem de um valor. É útil para gorjetas, reajustes, comissões e comparações simples.</p></article>
+  <article class="guide-item"><h3>🍕 Dividir conta</h3><p>Divide o total igualmente pelo número de pessoas e permite acrescentar uma gorjeta percentual opcional.</p></article>
+  <article class="guide-item"><h3>⛽ Gasolina ou etanol</h3><p>Compara o preço por litro usando a referência de 70%. É uma regra prática: o consumo real varia conforme o veículo, o motor e as condições de uso.</p></article>
+  <article class="guide-item"><h3>🐷 Meta de economia</h3><p>Calcula quanto falta guardar por mês para alcançar a meta no prazo informado. Não considera juros, rendimentos, inflação ou mudanças nos depósitos.</p></article>
+  <article class="guide-item"><h3>💼 Salário por dia</h3><p>Divide o salário mensal pelo número de dias escolhido. É uma estimativa simples e não calcula descontos, benefícios, horas extras ou verbas trabalhistas.</p></article>
+  <article class="guide-item"><h3>📏 Conversor</h3><p>Converte valores entre milímetros, centímetros, metros e quilômetros usando as relações padrão entre essas unidades.</p></article>
+</div>
+</section>
+<footer>Calculaê • Ferramentas gratuitas para facilitar seu dia.<br>Os resultados são estimativas e não substituem orientação profissional.<br><a href="privacy.html">Privacidade</a> · <a href="termos.html">Termos de uso</a></footer>
+</main>
+<script>
+const brl=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=id=>Number(document.getElementById(id)?.value||0);
+const configs={
+discount:{title:'Calculadora de desconto',hint:'Descubra quanto você economiza e quanto vai pagar.',fields:[['price','Preço original (R$)','number','100'],['rate','Desconto (%)','number','15']],run:()=>{let p=num('price'),r=num('rate'),v=p*(1-r/100);return [brl(v),`Você economiza ${brl(p-v)} (${r}% de desconto).`]}},
+installment:{title:'Calculadora de parcelamento',hint:'Veja o valor de cada parcela, com ou sem juros.',fields:[['price','Valor da compra (R$)','number','300'],['parts','Número de parcelas','number','3'],['rate','Juros total (%)','number','0']],run:()=>{let p=num('price'),n=Math.max(1,num('parts')),r=num('rate'),total=p*(1+r/100);return [brl(total/n),`Total: ${brl(total)} em ${n} parcela(s). Juros: ${brl(total-p)}.`]}},
+percent:{title:'Calculadora de porcentagem',hint:'Calcule uma porcentagem de qualquer valor.',fields:[['price','Valor','number','200'],['rate','Porcentagem (%)','number','10']],run:()=>[brl(num('price')*num('rate')/100),`${num('rate')}% de ${brl(num('price'))}.`]},
+split:{title:'Dividir conta',hint:'Divida uma conta igualmente entre as pessoas.',fields:[['price','Valor total (R$)','number','180'],['people','Quantidade de pessoas','number','4'],['extra','Gorjeta (%) — opcional','number','0']],run:()=>{let p=num('price'),n=Math.max(1,num('people')),t=p*(1+num('extra')/100);return [brl(t/n),'Por pessoa, incluindo a gorjeta informada. Total: '+brl(t)+'.']}},
+fuel:{title:'Gasolina ou etanol?',hint:'Compare os preços e veja qual compensa pelo critério de 70%.',fields:[['gas','Preço da gasolina (R$/L)','number','6.00'],['eth','Preço do etanol (R$/L)','number','4.00']],run:()=>{let g=num('gas'),e=num('eth');if(!g||!e)return ['Informe os dois preços',''];return e/g<.7?['Etanol compensa',`Relação etanol/gasolina: ${(e/g*100).toFixed(1)}%.`]:['Gasolina tende a compensar',`Relação etanol/gasolina: ${(e/g*100).toFixed(1)}%.`]}},
+savings:{title:'Meta de economia',hint:'Descubra quanto guardar por mês para alcançar sua meta.',fields:[['goal','Quanto deseja juntar? (R$)','number','3000'],['months','Em quantos meses?','number','12'],['saved','Quanto já tem guardado? (R$)','number','0']],run:()=>{let m=Math.max(1,num('months')),v=Math.max(0,num('goal')-num('saved'));return [brl(v/m),'Valor mensal necessário, sem considerar rendimentos.']}},
+salary:{title:'Calculadora de valor por dia',hint:'Estimativa simples do valor diário com base no salário mensal.',fields:[['price','Salário mensal (R$)','number','2000'],['days','Dias usados no cálculo','number','30']],run:()=>[brl(num('price')/Math.max(1,num('days'))),'Estimativa simples; não calcula encargos ou descontos trabalhistas.']},
+convert:{title:'Conversor de medidas',hint:'Converta quilômetros, metros e centímetros.',fields:[['amount','Valor','number','1500'],['from','Converter de','select','m'],['to','Converter para','select','km']],run:()=>{let a=num('amount'),f=document.getElementById('from').value,t=document.getElementById('to').value,meters={mm:.001,cm:.01,m:1,km:1000};let v=a*meters[f]/meters[t];return [v.toLocaleString('pt-BR',{maximumFractionDigits:6})+' '+t,`${a} ${f} = ${v} ${t}.`]}}
+};
+let current='discount';
+function render(key){current=key;document.querySelectorAll('.tool').forEach(b=>b.classList.toggle('active',b.dataset.tool===key));let c=configs[key];document.getElementById('title').textContent=c.title;document.getElementById('hint').textContent=c.hint;document.getElementById('result').style.display='none';document.getElementById('fields').innerHTML=c.fields.map(([id,label,type,val])=>`<label for="${id}">${label}</label>${type==='select'?`<select id="${id}">${(id==='from'?['mm','cm','m','km']:['mm','cm','m','km']).map(x=>`<option ${x===val?'selected':''}>${x}</option>`).join('')}</select>`:`<input id="${id}" type="number" min="0" step="any" value="${val}" inputmode="decimal">`}`).join('')}
+document.getElementById('tools').addEventListener('click',e=>{let b=e.target.closest('[data-tool]');if(b)render(b.dataset.tool)});
+document.getElementById('calculate').addEventListener('click',()=>{try{let [v,d]=configs[current].run();document.getElementById('value').textContent=v;document.getElementById('detail').textContent=d;document.getElementById('result').style.display='block';}catch(e){document.getElementById('value').textContent='Confira os valores';document.getElementById('detail').textContent='Preencha os campos corretamente.';document.getElementById('result').style.display='block'}});
+render('discount');
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>

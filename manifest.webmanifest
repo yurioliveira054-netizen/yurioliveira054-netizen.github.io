@@ -1,0 +1,9 @@
+{
+  "name": "Calculaê - Ferramentas do dia a dia",
+  "short_name": "Calculaê",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f3f6fb",
+  "theme_color": "#1457d9",
+  "description": "Calculadoras rápidas e gratuitas para o dia a dia."
+}
